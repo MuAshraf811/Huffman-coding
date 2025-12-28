@@ -1,0 +1,10 @@
+﻿  Compressor.cpp
+C:\Users\LOQ\source\repos\project data structure\project data structure\Compressor.cpp(175,18): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\LOQ\source\repos\project data structure\project data structure\Compressor.cpp(181,21): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  Decompressor.cpp
+  HuffmanTree.cpp
+  main.cpp
+C:\Users\LOQ\source\repos\project data structure\project data structure\main.cpp(58,27): warning C4244: 'initializing': conversion from 'std::streamoff' to 'long', possible loss of data
+C:\Users\LOQ\source\repos\project data structure\project data structure\main.cpp(59,29): warning C4244: 'initializing': conversion from 'std::streamoff' to 'long', possible loss of data
+  Generating Code...
+  project data structure.vcxproj -> C:\Users\LOQ\source\repos\project data structure\x64\Debug\project data structure.exe

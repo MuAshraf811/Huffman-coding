@@ -1,0 +1,51 @@
+Content is user-generated and unverified.
+# Makefile for Huffman Compression Application
+# Compiles all source files and creates executable
+
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -Wextra -O2
+TARGET = huffman
+OBJS = main.o HuffmanTree.o Compressor.o Decompressor.o
+
+# Default target: build the executable
+all: $(TARGET)
+
+# Link object files to create executable
+$(TARGET): $(OBJS)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
+	@echo "Build successful! Executable: $(TARGET)"
+
+# Compile main.cpp
+main.o: main.cpp Compressor.h Decompressor.h
+	$(CXX) $(CXXFLAGS) -c main.cpp
+
+# Compile HuffmanTree.cpp
+HuffmanTree.o: HuffmanTree.cpp HuffmanTree.h HuffmanNode.h
+	$(CXX) $(CXXFLAGS) -c HuffmanTree.cpp
+
+# Compile Compressor.cpp
+Compressor.o: Compressor.cpp Compressor.h HuffmanTree.h HuffmanNode.h
+	$(CXX) $(CXXFLAGS) -c Compressor.cpp
+
+# Compile Decompressor.cpp
+Decompressor.o: Decompressor.cpp Decompressor.h HuffmanNode.h
+	$(CXX) $(CXXFLAGS) -c Decompressor.cpp
+
+# Clean build files
+clean:
+	rm -f $(OBJS) $(TARGET)
+	@echo "Clean complete"
+
+# Clean and rebuild
+rebuild: clean all
+
+# Run help
+help:
+	@echo "Huffman Compression Makefile"
+	@echo "Usage:"
+	@echo "  make          - Build the project"
+	@echo "  make clean    - Remove object files and executable"
+	@echo "  make rebuild  - Clean and rebuild"
+	@echo "  make help     - Show this help message"
+
+.PHONY: all clean rebuild help
